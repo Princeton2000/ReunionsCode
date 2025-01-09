@@ -14,10 +14,15 @@ struct Gear: StaticPage {
 	var image: String? = "/images/logos/P2000_25th_Lounging_Tiger.svg"
 
 	func body(context: PublishingContext) -> [BlockElement] {
-		var merchandise: [Merch] { let decoder = JSONDecoder(); let data = try! Data(contentsOf: URL(fileURLWithPath: "/Users/jpurnell/Dropbox/Computer/Development/Swift/Princeton/Website/ExampleSite/Resources/merch.json")); let merch = try! decoder.decode([Merch].self, from: data); return merch.sorted(by: {$0.priority < $1.priority})}
+		var apparel: [Apparel] {
+			let decoder = JSONDecoder()
+			let data = try! Data(contentsOf: URL(fileURLWithPath: "/Users/jpurnell/Dropbox/Computer/Development/Swift/Princeton/Website/ExampleSite/Resources/apparel.json"))
+			let apparelItems = try! decoder.decode([Apparel].self, from: data)
+			return apparelItems.sorted(by: {$0.priority < $1.priority})
+		}
 		Section {
-			for item in merchandise {
-				merchCard(item)
+			for item in apparel {
+				apparelCard(item)
 			}
 		}
 		.margin()
