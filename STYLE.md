@@ -34,6 +34,10 @@ Plain elements are styled directly: `a`, `b`, `strong`, `body`. Bootstrap compon
 
 Copy `tokens.css` and `site.css` into the theme's `assets/css/` and link them in `default.hbs`, `tokens.css` first. Give the templates the class names above. Replace the "BRIDGE" sections with Ghost's own (`kg-` cards, the portal). To let editors change the accent in Ghost's settings, write `var(--ghost-accent-color, var(--extra-brand))` where `site.css` now has `var(--extra-brand)` (Ghost supplies `--ghost-accent-color`; the token is the fallback).
 
+## Accessible colours
+
+The logo orange is the baseline for links and navigation, and it is 2.7:1 on white, under the 4.5:1 that text needs. The theme holds a readable alternative (`--link`, a darker orange, 5.1:1; and `--extra-link-hover`). It is built and tested on the branch `accessible-links` and is meant to be offered as a switch (a toggle on the page, or the visitor's own `prefers-contrast: more` setting), not as the baseline.
+
 ## Changing the look
 
 1. Change the theme in the `DesignTokens` package (`Theme.princeton2000`), with its tests.

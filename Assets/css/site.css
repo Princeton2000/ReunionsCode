@@ -46,10 +46,10 @@ body {
 
 /* 2. LINKS ----------------------------------------------------------------- */
 
-/* Phase A keeps the site as it is: links are the logo's orange, in dark mode too (--extra-brand is the same orange in both
-   appearances; --accent is the brighter dark-mode orange that Bootstrap's own theme uses). The logo orange on white is 2.7:1, under the
-   4.5:1 that text needs, so Phase B switches these two declarations to var(--link) and var(--extra-link-hover),
-   which the theme already holds (5.1:1 on white; dark mode is unchanged). */
+/* Links are the logo's orange, in dark mode too (--extra-brand is the same orange in both appearances; --accent is the brighter dark-mode
+   orange that Bootstrap's own theme uses). That is the brand (owner decision 2026-12-03). On white it is 2.7:1, under the 4.5:1 that text
+   needs, so an accessible alternative exists: the theme's --link (5.1:1) and --extra-link-hover. It is built and tested on the branch
+   `accessible-links`, to be offered as a switch (a toggle, or the visitor's own "increase contrast" setting), not as the baseline. */
 a {
   color: var(--extra-brand);
   text-decoration: none;
