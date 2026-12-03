@@ -1,0 +1,208 @@
+/* =============================================================================
+   site.css: the Princeton 2000 reunions site's stylesheet.
+
+   Two files carry the whole look:
+     tokens.css   generated from the design system's "Princeton 2000" theme. Never edited here.
+     site.css     this file. Every colour and typeface in it is a var(--...) from tokens.css.
+
+   Rules for this file (tests enforce them; see Tests/SiteTests):
+     - no colour literal (#hex, rgb(), hsl()); use a token
+     - no font name and no @font-face (the faces are in fonts.css); use a --type-* token
+     - no Ignite class name (ignite-*); style our own class names or plain elements, so
+       this file can move to another platform unchanged (STYLE.md lists the names)
+     - never redefine a token
+
+   Today the page is built with Ignite on top of Bootstrap 5. The sections marked BRIDGE
+   adjust Bootstrap's own components and go when Bootstrap does.
+
+   Contents
+     1. Base         page type
+     2. Links        the brand orange, and the Phase B switch
+     3. Type         bold, display face, small print; the site name
+     3c. Badges      BRIDGE: Bootstrap's badge
+     4. Navigation   BRIDGE: Bootstrap's navbar and dropdown
+     5. Accordion    BRIDGE: Bootstrap's accordion (the FAQ)
+     6. Motion       the fade-in
+     7. Pictures     music-service logos, and the images that invert in dark mode
+   ========================================================================== */
+
+
+/* 1. BASE ------------------------------------------------------------------ */
+
+body {
+  font-family: var(--type-body-family);
+  font-size: 1rem;
+  /* 1.15 of a rem, a fixed length, as the site has always set it (not a multiple of each element's own size) */
+  line-height: calc(var(--type-body-line) * 1rem);
+  text-wrap: pretty;
+}
+
+/* ...except that every element and pseudo-element sets its own line to 1.15 of its own size */
+*,
+::before {
+  line-height: calc(var(--type-body-line) * 1em);
+}
+
+
+/* 2. LINKS ----------------------------------------------------------------- */
+
+/* Phase A keeps the site as it is: links are the logo's orange, in dark mode too (--extra-brand is the same orange in both
+   appearances; --accent is the brighter dark-mode orange that Bootstrap's own theme uses). The logo orange on white is 2.7:1, under the
+   4.5:1 that text needs, so Phase B switches these two declarations to var(--link) and var(--extra-link-hover),
+   which the theme already holds (5.1:1 on white; dark mode is unchanged). */
+a {
+  color: var(--extra-brand);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+a:active {
+  text-decoration: none;
+}
+
+
+/* 3. TYPE ------------------------------------------------------------------ */
+
+b,
+strong {
+  font-weight: 600;
+}
+
+.blockquote {
+  font-size: 1rem;
+}
+
+.text-body-tertiary {
+  font-size: 0.4rem;
+}
+
+/* The display face (TAY Lennon): the site name and the page headings that ask for it */
+.tayLennon {
+  font-family: var(--type-display-family);
+}
+
+
+/* 3b. SITE NAME ------------------------------------------------------------- */
+
+/* The name and motto in the header, beside the tiger. Both also carry .tayLennon (the face). */
+.site-title {
+  font-size: calc(1.2rem + 0.5vw);
+  color: var(--extra-brand);
+  line-height: 2rem;
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.site-kicker {
+  font-size: calc(0.55rem + 0.5vw);
+  color: var(--ink);
+  line-height: 1rem;
+  padding: 0;
+  margin-bottom: 0;
+  letter-spacing: 0.1rem;
+}
+
+
+/* 3c. BADGES (BRIDGE) --------------------------------------------------------- */
+
+/* The "Class Letters" badge and its kind: a soft fill, not Bootstrap's solid primary. APPROXIMATION: the site's old rule was a fixed gold
+   at half strength (216, 149, 35 at 0.5), a colour the theme does not hold, so this is the brand orange at half strength, a little more orange
+   than the old gold. To match exactly, add a "highlight" colour to the theme and use it here (tracked in the proposal's open items). */
+.text-bg-primary {
+  background-color: color-mix(in srgb, var(--extra-brand) 50%, transparent) !important;
+}
+
+
+/* 4. NAVIGATION (BRIDGE) --------------------------------------------------- */
+
+.dropdown-toggle,
+.navbar-nav,
+.nav-link,
+.nav-link:active,
+.dropdown-toggle:active {
+  color: var(--extra-brand);
+}
+
+.dropdown-item {
+  padding: 0.5rem var(--bs-dropdown-item-padding-x);
+}
+
+/* The chosen item. Was a literal #444 in both appearances; now the theme's near-black (#2D2C2F light, #4D4C4F dark). */
+.dropdown-item.active,
+.dropdown-item:active {
+  color: var(--bs-dropdown-link-active-color);
+  text-decoration: none;
+  background-color: var(--extra-secondary);
+}
+
+.dropdown-menu {
+  --bs-dropdown-link-active-bg: var(--extra-secondary);
+  --bs-dropdown-item-padding-y: 2rem;
+}
+
+
+/* 5. ACCORDION (BRIDGE) ---------------------------------------------------- */
+
+.accordion-item {
+  border-style: none;
+}
+
+.accordion-button:not(.collapsed) {
+  border-style: none;
+  color: var(--extra-brand);
+  background-color: var(--bs-border-color-translucent);
+}
+
+
+/* 6. MOTION ---------------------------------------------------------------- */
+
+.fade-in-image {
+  animation: fadeIn 5s;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+
+/* 7. PICTURES -------------------------------------------------------------- */
+
+/* The music services' own logos, set between the paragraphs that link to them */
+img[src*="apple_music_logo"],
+img[src*="Spotify_logo"],
+img[src*="AmazonMusicLogo"] {
+  display: inline-block !important;
+  cursor: pointer;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+/* In dark mode a black logo disappears into the page, so these pictures are inverted. The tiger heads are inverted and turned back
+   half a circle in hue, so their orange stays orange. The match is on the file name; add a file's name here when a new black logo is added. */
+@media (prefers-color-scheme: dark) {
+  img[src*="/images/social/"],
+  img[src*="social"],
+  img[src*="headshots/P2000_25th_TigerHead"],
+  img[src*="apple_music_logo"],
+  img[src*="AmazonMusicLogo"],
+  img[src*="Amazon_logo"],
+  img[src*="Amazon_Prime_Video_logo"],
+  img[src*="Apple_TV_logo"],
+  img[src*="bandcamp_logo"],
+  img[src*="bookshop"],
+  img[src*="Disney"],
+  img[src*="ParamountPlus"] {
+    filter: invert(1) !important;
+  }
+
+  img[src*="TigerHead_BECW"],
+  img[src*="Lounging_Tiger"] {
+    filter: invert(1) hue-rotate(180deg) !important;
+  }
+}
