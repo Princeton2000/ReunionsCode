@@ -1,6 +1,15 @@
 {
   "pins" : [
     {
+      "identity" : "designtokens",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/jpurnell/DesignTokens.git",
+      "state" : {
+        "revision" : "c8b3eb79d2a038b2a807621029ee58c6ff3fc1a2",
+        "version" : "0.25.0"
+      }
+    },
+    {
       "identity" : "ignite",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/jpurnell/Ignite.git",

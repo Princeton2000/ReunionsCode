@@ -8,13 +8,6 @@
 import Foundation
 import Ignite
 
-enum FontFamily: String, Codable {
-    case princetonMonticello = "princeton_monticello"
-    case tayLennon = "TAYLennonRegular"
-    case libreFranklin = "Libre Franklin"
-    case franklinGothic = "franklin_gothic"
-}
-
 struct NavBar: HTML {
     func logo(
         _ image: String = "/images/Logo_2000Reunion_TIGER_Color_60px.png",
@@ -25,18 +18,14 @@ struct NavBar: HTML {
         return "<img src=\"\(image)\" alt=\"\(altText)\" aria-label=\"\(altText)\" class=\"img-fluid mx-auto\" style=\"width: \(width)px; height: \(height)px\">"
     }
 
-    func header(
-        _ message: String = "PRINCETON 2000",
-        _ fontFamily: FontFamily = .princetonMonticello
-    ) -> String {
-        return "<div style=\"font-family: \(fontFamily.rawValue); font-size: calc(1.2rem + .5vw); color: #EE7F2D; line-height: 2rem; margin-bottom: 0rem; text-align: center;\">\(message)</div>"
+    /// The site name, set in the display face. Its look is the `.site-title` rule in site.css.
+    func header(_ message: String = "PRINCETON 2000") -> String {
+        "<div class=\"site-title tayLennon\">\(message)</div>"
     }
 
-    func kicker(
-        _ message: String = "BID EVERY CARE WITHDRAW",
-        _ fontFamily: FontFamily = .princetonMonticello
-    ) -> String {
-        "<div style=\"font-family: \(fontFamily.rawValue); font-size: calc(0.55rem + 0.5vw); color: var(--bs-body-color); line-height: 1rem; padding: 0em; margin-bottom: 0rem; letter-spacing: .10rem;\">\(message)</div>"
+    /// The motto under it. Its look is the `.site-kicker` rule in site.css.
+    func kicker(_ message: String = "BID EVERY CARE WITHDRAW") -> String {
+        "<div class=\"site-kicker tayLennon\">\(message)</div>"
     }
 
     func navBarString(logo: String, _ header: String, _ kicker: String) -> String {
@@ -50,8 +39,8 @@ struct NavBar: HTML {
         NavigationBar(
             logo: navBarString(
                 logo: logo("/images/logos/P2000_25th_TigerHead_BECW.svg", altText: "Princeton 2000 Tiger Logo", 100, 100),
-                header("Princeton 2000", .tayLennon),
-                kicker("Bid Every Care Withdraw", .tayLennon)
+                header("Princeton 2000"),
+                kicker("Bid Every Care Withdraw")
             )
         ) {
 //            Link("Jacket", target: "https://tinyurl.com/2000jacket")

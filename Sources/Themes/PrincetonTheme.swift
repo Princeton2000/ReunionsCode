@@ -2,7 +2,9 @@
 //  PrincetonTheme.swift
 //  Princeton2000
 //
-//  Custom theme with Princeton branding colors
+//  Ignite's light and dark themes for the site, with colours read from the design system's Princeton 2000 theme (see ClassPalette.swift).
+//  Ignite writes these into the page as Bootstrap's --bs-* variables.
+//  Links are the brand orange for now so the site looks as it always has; Phase B moves them to ClassPalette.linkLight / linkDark.
 //
 
 import Foundation
@@ -11,23 +13,23 @@ import Ignite
 struct PrincetonLightTheme: Theme {
     var colorScheme: ColorScheme = .light
 
-    // Princeton Orange as accent
-    var accent: Color = Color(hex: "#EE7F2D")
-    var secondaryAccent: Color = Color(hex: "#2D2C2F")
+    // Princeton orange as accent
+    var accent: Color = Color(hex: ClassPalette.accentLight)
+    var secondaryAccent: Color = Color(hex: ClassPalette.secondaryLight)
 
     // Link colors
-    var link: Color = Color(hex: "#EE7F2D")
-    var hoveredLink: Color = Color(hex: "#CC6B26")
+    var link: Color = Color(hex: ClassPalette.accentLight)
+    var hoveredLink: Color = Color(hex: ClassPalette.accentHoverLight)
 }
 
 struct PrincetonDarkTheme: Theme {
     var colorScheme: ColorScheme = .dark
 
     // Slightly brighter orange for dark mode
-    var accent: Color = Color(hex: "#FF9F4D")
-    var secondaryAccent: Color = Color(hex: "#4D4C4F")
+    var accent: Color = Color(hex: ClassPalette.accentDark)
+    var secondaryAccent: Color = Color(hex: ClassPalette.secondaryDark)
 
     // Link colors
-    var link: Color = Color(hex: "#FF9F4D")
-    var hoveredLink: Color = Color(hex: "#FFBF7D")
+    var link: Color = Color(hex: ClassPalette.accentDark)
+    var hoveredLink: Color = Color(hex: ClassPalette.accentHoverDark)
 }

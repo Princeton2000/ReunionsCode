@@ -2,15 +2,13 @@
 //  Colors.swift
 //  Princeton2000
 //
-//  Custom color extensions for Princeton branding
+//  Custom color extensions for Princeton branding, read from the design system's Princeton 2000 theme (see ClassPalette.swift).
 //
 
 import Foundation
 import Ignite
 
 extension Color {
-    public static let princetonOrange = Color(hex: "#EE7F2D")
-    public static let princetonBlack = Color(hex: "#2D2C2F")
-    public static let appleMusicRed = Color(hex: "#FF0033")
-    public static let spotifyGreen = Color(hex: "#33CC33")
+    public static let princetonOrange = Color(hex: ClassPalette.accentLight)
+    public static let princetonBlack = Color(hex: ClassPalette.secondaryLight)
 }

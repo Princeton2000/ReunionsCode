@@ -17,13 +17,9 @@ struct MainLayout: Layout {
     var body: some Document {
         Head {
             MetaLink(href: "/css/fonts.css", rel: .stylesheet)
-            MetaLink(href: "/css/theme.css", rel: .stylesheet)
-            MetaLink(href: "/css/layout.css", rel: .stylesheet)
-            Script(code: """
-                var s = document.createElement('style');
-                s.textContent = '[data-bs-theme*=\"dark\"] img[src*=\"social\"] { filter: invert(1) !important; } [data-bs-theme*=\"dark\"] img[src*=\"TigerHead_BECW\"] { filter: invert(1) hue-rotate(180deg) !important; } [data-bs-theme*=\"dark\"] img[src*=\"Lounging_Tiger\"] { filter: invert(1) hue-rotate(180deg) !important; } [data-bs-theme*=\"dark\"] img[src*=\"headshots/P2000_25th_TigerHead\"] { filter: invert(1) !important; } [data-bs-theme*=\"dark\"] img[src*=\"apple_music_logo\"] { filter: invert(1) !important; } [data-bs-theme*=\"dark\"] img[src*=\"AmazonMusicLogo\"] { filter: invert(1) !important; } [data-bs-theme*=\"dark\"] img[src*=\"Amazon_logo\"] { filter: invert(1) !important; } [data-bs-theme*=\"dark\"] img[src*=\"Amazon_Prime_Video_logo\"] { filter: invert(1) !important; } [data-bs-theme*=\"dark\"] img[src*=\"Apple_TV_logo\"] { filter: invert(1) !important; } [data-bs-theme*=\"dark\"] img[src*=\"bandcamp_logo\"] { filter: invert(1) !important; } [data-bs-theme*=\"dark\"] img[src*=\"bookshop\"] { filter: invert(1) !important; } [data-bs-theme*=\"dark\"] img[src*=\"Disney\"] { filter: invert(1) !important; } [data-bs-theme*=\"dark\"] img[src*=\"ParamountPlus\"] { filter: invert(1) !important; }';
-                document.head.appendChild(s);
-            """)
+            // tokens.css (generated from the Princeton 2000 theme) first, then site.css, which only consumes it
+            MetaLink(href: "/css/tokens.css", rel: .stylesheet)
+            MetaLink(href: "/css/site.css", rel: .stylesheet)
 
             // Structured data (JSON-LD)
             StructuredData("Organization", properties: [
